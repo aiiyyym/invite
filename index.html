@@ -1,139 +1,159 @@
 <!DOCTYPE html>
-<html lang="ru">
+<html lang="kk">
 <head>
-  <meta charset="UTF-8">
-  <title>Приглашение</title>
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="UTF-8">
+<title>Қыз ұзату тойына шақыру – Айым</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
 
-  <style>
-    body {
-      margin: 0;
-      font-family: 'Segoe UI', sans-serif;
-      background: linear-gradient(180deg, #fdfbfb, #f5eee6);
-      color: #333;
-      text-align: center;
-    }
-
-    .container {
-      max-width: 520px;
-      margin: auto;
-      padding: 30px 20px 60px;
-    }
-
-    h1 {
-      font-size: 30px;
-      margin-bottom: 10px;
-    }
-
-    .names {
-      font-size: 22px;
-      margin-bottom: 25px;
-      letter-spacing: 1px;
-    }
-
-    .card {
-      background: white;
-      border-radius: 18px;
-      padding: 22px;
-      margin: 20px 0;
-      box-shadow: 0 10px 25px rgba(0,0,0,0.08);
-    }
-
-    .date {
-      font-size: 20px;
-      font-weight: bold;
-    }
-
-    .btn {
-      display: inline-block;
-      margin-top: 14px;
-      padding: 12px 26px;
-      background: #c7a27c;
-      color: #fff;
-      text-decoration: none;
-      border-radius: 30px;
-      font-size: 15px;
-    }
-
-    .timer {
-      font-size: 18px;
-      margin-top: 10px;
-    }
-
-    footer {
-      margin-top: 40px;
-      font-size: 14px;
-      opacity: 0.7;
-    }
-
-    audio {
-      display: none;
-    }
-  </style>
+<style>
+  body{
+    margin:0;
+    font-family:'Montserrat',sans-serif;
+    background:linear-gradient(180deg,#fff7f2,#f2e3da);
+    color:#4a3b33;
+    text-align:center;
+  }
+  .container{
+    max-width:560px;
+    margin:auto;
+    padding:40px 20px 60px;
+  }
+  h1{
+    font-size:32px;
+    margin-bottom:8px;
+    color:#b07b64;
+  }
+  .subtitle{
+    font-size:18px;
+    color:#7a5a48;
+    margin-bottom:28px;
+  }
+  .card{
+    background:#fff;
+    border-radius:20px;
+    padding:26px;
+    margin:22px 0;
+    box-shadow:0 12px 30px rgba(0,0,0,.08);
+  }
+  .name{
+    font-size:26px;
+    font-weight:700;
+    color:#8f5f4a;
+    margin-bottom:10px;
+  }
+  .date{
+    font-size:20px;
+    font-weight:600;
+  }
+  .timer{
+    margin-top:12px;
+    font-size:17px;
+    color:#6b4a3a;
+  }
+  .btn{
+    display:inline-block;
+    margin-top:16px;
+    padding:14px 30px;
+    background:#b07b64;
+    color:#fff;
+    text-decoration:none;
+    border-radius:30px;
+    font-size:16px;
+    transition:.3s;
+  }
+  .btn:hover{
+    background:#9a654f;
+    transform:translateY(-2px);
+  }
+  .gallery{
+    display:flex;
+    justify-content:center;
+    gap:12px;
+    flex-wrap:wrap;
+  }
+  .gallery img{
+    width:100px;
+    border-radius:12px;
+    transition:.3s;
+  }
+  .gallery img:hover{
+    transform:scale(1.1);
+    box-shadow:0 8px 20px rgba(0,0,0,.2);
+  }
+  footer{
+    margin-top:46px;
+    font-size:14px;
+    color:#777;
+  }
+  @media(max-width:600px){
+    h1{font-size:28px}
+    .name{font-size:22px}
+  }
+</style>
 </head>
 
 <body>
-
-<!-- Музыка (необязательно) -->
-<audio autoplay loop>
-  <source src="music.mp3" type="audio/mpeg">
-</audio>
-
 <div class="container">
-  <h1>Қуанышпен шақырамыз</h1>
-  <div class="names">Айбек & Аружан</div>
+
+  <h1>Қыз ұзату тойына шақыру</h1>
+  <div class="subtitle">Қуанышымызды бірге бөлісуге шақырамыз</div>
 
   <div class="card">
-    <div class="date">20 мамыр 2026</div>
-    <p>Сағат 18:00</p>
+    <div class="name">Айым</div>
+    <p>
+      Құрметті ағайын-туыс, қадірлі дос-жарандар!<br><br>
+      Сіздерді аяулы қызымыз <strong>Айымның</strong><br>
+      қыз ұзату тойына арналған салтанатты кешке шақырамыз.
+    </p>
+  </div>
+
+  <div class="card">
+    <div class="date">25 шілде 2026 жыл</div>
+    <p><strong>Басталуы:</strong> 15:00</p>
     <div class="timer" id="timer"></div>
   </div>
 
   <div class="card">
-    <p><strong>Мекен-жай:</strong><br>
-      Алматы қ., «Royal Hall»</p>
-    <a class="btn" href="https://maps.google.com" target="_blank">
+    <p><strong>Мекенжай:</strong><br> Баянтау мейрамханасы</p>
+    <a class="btn" href="https://maps.app.goo.gl/yGsvapVYnkpvBsso6" target="_blank">
       Картадан көру
     </a>
   </div>
 
   <div class="card">
-    <p><strong>Дресс-код:</strong><br>
-      Ақ, бежевый, пастель</p>
+    <p><strong>Той иелері:</strong><br> Асылбек – Бақытгүл</p>
   </div>
 
   <div class="card">
-    <p><strong>Қатысу:</strong></p>
-    <a class="btn" href="https://forms.gle/" target="_blank">
-      Мен келемін
-    </a>
+    <p><strong>Фотогалерея:</strong></p>
+    <div class="gallery">
+      <!-- Pinterest суреттерін жүктеп, осында URL қой -->
+      <img src="https://your-image-host.com/img1.jpg" alt="">
+      <img src="https://your-image-host.com/img2.jpg" alt="">
+      <img src="https://your-image-host.com/img3.jpg" alt="">
+    </div>
   </div>
 
   <footer>
-    Сізді асыға күтеміз 🤍
+    Сіздерді асыға күтеміз 🤍<br>
+    Асылбек – Бақытгүл әулеті
   </footer>
+
 </div>
 
 <script>
-  const eventDate = new Date("2026-05-20T18:00:00").getTime();
-  const timer = document.getElementById("timer");
-
-  setInterval(() => {
-    const now = new Date().getTime();
-    const diff = eventDate - now;
-
-    if (diff <= 0) {
-      timer.innerHTML = "Бүгін 🎉";
-      return;
-    }
-
-    const d = Math.floor(diff / (1000 * 60 * 60 * 24));
-    const h = Math.floor((diff / (1000 * 60 * 60)) % 24);
-    const m = Math.floor((diff / (1000 * 60)) % 60);
-
-    timer.innerHTML = `Қалған уақыт: ${d} күн ${h} сағ ${m} мин`;
-  }, 1000);
+  const eventDate=new Date("2026-07-25T15:00:00").getTime();
+  const timer=document.getElementById("timer");
+  setInterval(()=>{
+    const now=new Date().getTime();
+    const diff=eventDate-now;
+    if(diff<=0){timer.innerHTML="Бүгін той 🎉";return;}
+    const d=Math.floor(diff/(1000*60*60*24));
+    const h=Math.floor((diff/(1000*60*60))%24);
+    const m=Math.floor((diff/(1000*60))%60);
+    timer.innerHTML=`Қалған уақыт: ${d} күн ${h} сағ ${m} мин`;
+  },1000);
 </script>
-
 </body>
 </html>
