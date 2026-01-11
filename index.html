@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>Приглашение</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', sans-serif;
+      background: linear-gradient(180deg, #fdfbfb, #f5eee6);
+      color: #333;
+      text-align: center;
+    }
+
+    .container {
+      max-width: 520px;
+      margin: auto;
+      padding: 30px 20px 60px;
+    }
+
+    h1 {
+      font-size: 30px;
+      margin-bottom: 10px;
+    }
+
+    .names {
+      font-size: 22px;
+      margin-bottom: 25px;
+      letter-spacing: 1px;
+    }
+
+    .card {
+      background: white;
+      border-radius: 18px;
+      padding: 22px;
+      margin: 20px 0;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+    }
+
+    .date {
+      font-size: 20px;
+      font-weight: bold;
+    }
+
+    .btn {
+      display: inline-block;
+      margin-top: 14px;
+      padding: 12px 26px;
+      background: #c7a27c;
+      color: #fff;
+      text-decoration: none;
+      border-radius: 30px;
+      font-size: 15px;
+    }
+
+    .timer {
+      font-size: 18px;
+      margin-top: 10px;
+    }
+
+    footer {
+      margin-top: 40px;
+      font-size: 14px;
+      opacity: 0.7;
+    }
+
+    audio {
+      display: none;
+    }
+  </style>
+</head>
+
+<body>
+
+<!-- Музыка (необязательно) -->
+<audio autoplay loop>
+  <source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<div class="container">
+  <h1>Қуанышпен шақырамыз</h1>
+  <div class="names">Айбек & Аружан</div>
+
+  <div class="card">
+    <div class="date">20 мамыр 2026</div>
+    <p>Сағат 18:00</p>
+    <div class="timer" id="timer"></div>
+  </div>
+
+  <div class="card">
+    <p><strong>Мекен-жай:</strong><br>
+      Алматы қ., «Royal Hall»</p>
+    <a class="btn" href="https://maps.google.com" target="_blank">
+      Картадан көру
+    </a>
+  </div>
+
+  <div class="card">
+    <p><strong>Дресс-код:</strong><br>
+      Ақ, бежевый, пастель</p>
+  </div>
+
+  <div class="card">
+    <p><strong>Қатысу:</strong></p>
+    <a class="btn" href="https://forms.gle/" target="_blank">
+      Мен келемін
+    </a>
+  </div>
+
+  <footer>
+    Сізді асыға күтеміз 🤍
+  </footer>
+</div>
+
+<script>
+  const eventDate = new Date("2026-05-20T18:00:00").getTime();
+  const timer = document.getElementById("timer");
+
+  setInterval(() => {
+    const now = new Date().getTime();
+    const diff = eventDate - now;
+
+    if (diff <= 0) {
+      timer.innerHTML = "Бүгін 🎉";
+      return;
+    }
+
+    const d = Math.floor(diff / (1000 * 60 * 60 * 24));
+    const h = Math.floor((diff / (1000 * 60 * 60)) % 24);
+    const m = Math.floor((diff / (1000 * 60)) % 60);
+
+    timer.innerHTML = `Қалған уақыт: ${d} күн ${h} сағ ${m} мин`;
+  }, 1000);
+</script>
+
+</body>
+</html>
